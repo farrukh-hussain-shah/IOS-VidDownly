@@ -1,0 +1,63 @@
+name: VidDownly
+options:
+  bundleIdPrefix: com.viddownly
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  VidDownly:
+    type: application
+    platform: iOS
+    sources:
+      - path: VidDownly
+    info:
+      path: VidDownly/Info.plist
+      properties:
+        CFBundleDisplayName: Vid Downly
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ar, hi, pt-PT, ru, zh-Hans, es, de, ur]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        UIAppFonts:
+          - Urbanist-Regular.ttf
+          - Urbanist-Medium.ttf
+          - Urbanist-SemiBold.ttf
+          - Urbanist-Bold.ttf
+          - Outfit-Regular.ttf
+          - Outfit-Medium.ttf
+          - Outfit-SemiBold.ttf
+          - Outfit-Bold.ttf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.viddownly.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+  VidDownlyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: VidDownlyUITests
+    dependencies:
+      - target: VidDownly
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.viddownly.ios.uitests
+        TEST_TARGET_NAME: VidDownly
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  VidDownly:
+    build:
+      targets:
+        VidDownly: all
+        VidDownlyUITests: [test]
+    test:
+      targets:
+        - VidDownlyUITests

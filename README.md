@@ -1,0 +1,42 @@
+# Vid Downly iOS
+
+SwiftUI port of the Vid Downly Android app. Prototype scope: Splash → Language → Onboarding → Home (bottom tabs) → Settings.
+
+## Run locally
+
+```bash
+brew install xcodegen
+xcodegen generate
+open VidDownly.xcodeproj
+```
+
+The `.xcodeproj` is generated from `project.yml` and is not committed.
+
+## Structure
+
+```
+VidDownly/
+  App/            entry point, root view, router, launch options
+  Core/
+    Storage/      Pref property wrapper + AppPrefs (same role as Android AppPrefs)
+    Localization/ AppLanguage + LocalizationManager (in-app language switch, always left-to-right)
+  Theme/          AppColors, AppFont, Dimens (design is 375pt wide, every size uses .scaled)
+  Components/     shared UI: PrimaryButton, AppToggle, RadioMark, TopBar, NativeAdCard, GIFImage, Toast...
+  Features/       one folder per screen: Splash, Language, Onboarding, Main, Home, Settings
+  Resources/      Assets.xcassets, Fonts, Gifs, Localization (*.lproj)
+VidDownlyUITests/ flow tests that also capture screenshots
+```
+
+## Conventions
+
+- Sizes come straight from Figma (375 × 812) and go through `.scaled`, e.g. `.padding(16.scaled)`. Fonts use `AppFont.urbanist(.semiBold, 14)` which scales the same way.
+- Colors only from `AppColors`. No hex values inside views.
+- Persistent values only through `AppPrefs`.
+- Strings through `"key".localized`. Keys match the Android `strings.xml` names where they exist.
+- Layout direction is forced to left-to-right for every language, including Arabic and Urdu.
+
+## CI
+
+`.github/workflows/ios.yml` builds the app, boots an iPhone 17 Pro Max simulator (status bar fixed at 10:45), runs the UI tests and publishes the screenshots and a test summary to the `ci-report` branch and as a workflow artifact.
+
+Launch arguments used by tests: `-resetState` clears saved preferences, `-language <code>` forces a language.

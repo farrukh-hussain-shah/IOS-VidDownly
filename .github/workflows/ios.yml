@@ -1,0 +1,93 @@
+name: iOS Build & UI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Boot iPhone 17 Pro Max
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          devices = json.load(sys.stdin)['devices']
+          for runtime in sorted(devices, reverse=True):
+              for device in devices[runtime]:
+                  if device['name'] == 'iPhone 17 Pro Max':
+                      print(device['udid']); sys.exit()
+          ")
+          if [ -z "$UDID" ]; then
+            UDID=$(xcrun simctl create "iPhone 17 Pro Max" "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max")
+          fi
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "10:45" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+
+      - name: Build and run UI tests
+        run: |
+          mkdir -p build
+          set -o pipefail
+          xcodebuild test \
+            -project VidDownly.xcodeproj \
+            -scheme VidDownly \
+            -destination "id=$UDID" \
+            -resultBundlePath build/Results.xcresult \
+            2>&1 | tee build/xcodebuild.log | { if command -v xcbeautify >/dev/null; then xcbeautify --renderer github-actions; else cat; fi; }
+
+      - name: Collect screenshots and report
+        if: always()
+        run: |
+          mkdir -p report/screenshots
+          if [ -d build/Results.xcresult ]; then
+            xcrun xcresulttool export attachments --path build/Results.xcresult --output-path build/attachments || true
+            python3 scripts/collect_screenshots.py build/attachments report/screenshots
+            xcrun xcresulttool get test-results summary --path build/Results.xcresult > report/summary.json || true
+            xcrun xcresulttool get test-results tests --path build/Results.xcresult > report/tests.json || true
+          fi
+          grep -E "error:|warning: .*\.swift|Test Case .* (failed|passed)|XCTAssert|\*\* (BUILD|TEST)" build/xcodebuild.log | head -300 > report/highlights.txt || true
+          tail -n 200 build/xcodebuild.log > report/log_tail.txt || true
+          echo "${GITHUB_SHA}" > report/commit.txt
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-test-report
+          path: report
+
+      - name: Publish report branch
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          cd report
+          git init -q -b ci-report
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "UI test report for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-report

@@ -1,0 +1,8 @@
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+report/
+.DS_Store
+VidDownly/Info.plist
