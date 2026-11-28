@@ -94,7 +94,7 @@ private struct EmptyDownloadsView: View {
                 .scaledToFit()
                 .frame(width: 150.scaled, height: 131.scaled)
             Text("nothing_downloaded_yet".localized)
-                .font(AppFont.outfit(.medium, 13))
+                .font(AppFont.outfit(.medium, 12))
                 .foregroundColor(AppColors.textPrimary)
                 .padding(.top, 13.scaled)
             Text("paste_or_select_video_link_to_begin_downloading".localized)

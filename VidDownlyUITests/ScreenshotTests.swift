@@ -125,8 +125,14 @@ final class ScreenshotTests: XCTestCase {
     func test03PlatformFlow() {
         launch(arguments: ["-resetState"])
         passSplash(snapName: nil)
-        app.buttons["language.en"].tap()
-        app.buttons["language.done"].tap()
+        let english = app.buttons["language.en"]
+        XCTAssertTrue(english.waitForExistence(timeout: 5))
+        pause(0.8)
+        english.tap()
+        let done = app.buttons["language.done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 2))
+        XCTAssertTrue(done.isEnabled)
+        done.tap()
         walkOnboarding(snapPrefix: nil)
 
         XCTAssertTrue(app.buttons["website.facebook"].waitForExistence(timeout: 5))
