@@ -35,6 +35,5 @@ struct MainView: View {
                 }
             }
         }
-        .accessibilityIdentifier("screen.main")
     }
 }

@@ -34,7 +34,6 @@ struct SettingsView: View {
         .onChange(of: isWebsitesEnabled) { isOn in
             AppPrefs.isWebsitesEnabled = isOn
         }
-        .accessibilityIdentifier("screen.settings")
     }
 
     private var generalSection: some View {

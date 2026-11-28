@@ -5,20 +5,19 @@ struct SplashView: View {
     @State private var isLoaded = false
 
     var body: some View {
-        ZStack {
+        VStack(spacing: 0) {
+            Spacer()
+            brand
+            Spacer()
+            bottomArea
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(
             Image("ic_splash_bg")
                 .resizable()
                 .scaledToFill()
                 .ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                Spacer()
-                brand
-                Spacer()
-                bottomArea
-            }
-        }
-        .accessibilityIdentifier("screen.splash")
+        )
     }
 
     private var brand: some View {

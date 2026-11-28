@@ -3,14 +3,12 @@ import SwiftUI
 struct InProgressView: View {
     var body: some View {
         EmptyTabView(titleKey: "in_progress", icon: "ic_prog")
-            .accessibilityIdentifier("screen.progress")
     }
 }
 
 struct PlayerView: View {
     var body: some View {
         EmptyTabView(titleKey: "video_player", icon: "ic_player")
-            .accessibilityIdentifier("screen.player")
     }
 }
 

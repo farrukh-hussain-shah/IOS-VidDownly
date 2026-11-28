@@ -22,7 +22,6 @@ struct OnboardingView: View {
         .tabViewStyle(.page(indexDisplayMode: .never))
         .ignoresSafeArea(edges: .bottom)
         .screen()
-        .accessibilityIdentifier("screen.onboarding")
     }
 
     private func next() {

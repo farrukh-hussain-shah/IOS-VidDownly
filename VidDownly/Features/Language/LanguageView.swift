@@ -35,7 +35,6 @@ struct LanguageView: View {
                 .padding(.bottom, -17.scaled)
         }
         .screen()
-        .accessibilityIdentifier("screen.language")
     }
 
     private var header: some View {

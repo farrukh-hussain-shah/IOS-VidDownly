@@ -25,7 +25,6 @@ struct HomeView: View {
         }
         .overlay(alignment: .bottom) { bottomOverlay }
         .onChange(of: isOverlayActive) { AppPrefs.isOverlayActive = $0 }
-        .accessibilityIdentifier("screen.home")
     }
 
     private var header: some View {
