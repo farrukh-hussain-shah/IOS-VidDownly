@@ -1,0 +1,200 @@
+    t =     1.28s Set Up
+    t =     1.31s     Open com.viddownly.ios
+    t =     1.31s         Launch com.viddownly.ios
+2026-11-28 19:44:53.978 xcodebuild[3520:17392] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-11-28 19:44:53.978 xcodebuild[3520:17392] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     9.03s             Setting up automation session
+    t =    11.31s             Wait for com.viddownly.ios to idle
+    t =    13.58s Waiting 25.0s for "splash.getStarted" Button to exist
+    t =    14.60s     Checking `Expect predicate `existsNoRetry == 1` for object "splash.getStarted" Button`
+    t =    14.60s         Checking existence of `"splash.getStarted" Button`
+    t =    39.03s Tap "splash.getStarted" Button
+    t =    39.03s     Wait for com.viddownly.ios to idle
+    t =    39.05s     Find the "splash.getStarted" Button
+    t =    39.10s     Check for interrupting elements affecting "splash.getStarted" Button
+    t =    46.24s     Synthesize event
+    t =    47.18s     Wait for com.viddownly.ios to idle
+    t =    47.56s Waiting 5.0s for "language.en" Button to exist
+    t =    48.60s     Checking `Expect predicate `existsNoRetry == 1` for object "language.en" Button`
+    t =    48.60s         Checking existence of `"language.en" Button`
+    t =    49.64s Find the Target Application 'com.viddownly.ios'
+    t =    49.96s Added attachment named '01_language'
+    t =    49.96s Tap "language.en" Button
+    t =    49.96s     Wait for com.viddownly.ios to idle
+    t =    49.96s     Find the "language.en" Button
+    t =    50.03s     Check for interrupting elements affecting "language.en" Button
+    t =    50.08s     Synthesize event
+    t =    50.43s     Wait for com.viddownly.ios to idle
+    t =    50.46s Find the "language.done" Button
+    t =    51.22s Find the Target Application 'com.viddownly.ios'
+    t =    51.42s Added attachment named '02_language_selected'
+    t =    51.45s Tap "language.done" Button
+    t =    51.45s     Wait for com.viddownly.ios to idle
+    t =    51.45s     Find the "language.done" Button
+    t =    51.48s     Check for interrupting elements affecting "language.done" Button
+    t =    51.53s     Synthesize event
+    t =    51.86s     Wait for com.viddownly.ios to idle
+    t =    51.87s Waiting 5.0s for "onboarding.next.0" Button to exist
+    t =    52.94s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next.0" Button`
+    t =    52.94s         Checking existence of `"onboarding.next.0" Button`
+    t =    56.96s Find the Target Application 'com.viddownly.ios'
+    t =    57.33s Added attachment named '03_onboarding_1'
+    t =    57.33s Tap "onboarding.next.0" Button
+    t =    57.33s     Wait for com.viddownly.ios to idle
+    t =    57.34s     Find the "onboarding.next.0" Button
+    t =    57.37s     Check for interrupting elements affecting "onboarding.next.0" Button
+    t =    57.44s     Synthesize event
+    t =    57.77s     Wait for com.viddownly.ios to idle
+    t =    57.80s Waiting 5.0s for "onboarding.next.1" Button to exist
+    t =    58.86s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next.1" Button`
+    t =    58.87s         Checking existence of `"onboarding.next.1" Button`
+    t =    60.00s Find the Target Application 'com.viddownly.ios'
+    t =    60.33s Added attachment named '04_onboarding_2'
+    t =    60.33s Tap "onboarding.next.1" Button
+    t =    60.33s     Wait for com.viddownly.ios to idle
+    t =    60.35s     Find the "onboarding.next.1" Button
+    t =    60.44s     Check for interrupting elements affecting "onboarding.next.1" Button
+    t =    60.47s     Synthesize event
+    t =    60.83s     Wait for com.viddownly.ios to idle
+    t =    60.84s Waiting 5.0s for "onboarding.next.2" Button to exist
+    t =    61.89s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.next.2" Button`
+    t =    61.89s         Checking existence of `"onboarding.next.2" Button`
+    t =    62.95s Find the Target Application 'com.viddownly.ios'
+    t =    63.19s Added attachment named '05_onboarding_3'
+    t =    63.19s Tap "onboarding.next.2" Button
+    t =    63.19s     Wait for com.viddownly.ios to idle
+    t =    63.20s     Find the "onboarding.next.2" Button
+    t =    63.23s     Check for interrupting elements affecting "onboarding.next.2" Button
+    t =    63.27s     Synthesize event
+    t =    63.57s     Wait for com.viddownly.ios to idle
+    t =    67.75s Waiting 5.0s for "home.settings" Button to exist
+    t =    68.80s     Checking `Expect predicate `existsNoRetry == 1` for object "home.settings" Button`
+    t =    68.80s         Checking existence of `"home.settings" Button`
+    t =    71.61s Find the Target Application 'com.viddownly.ios'
+    t =    71.82s Added attachment named '06_home'
+    t =    71.82s Tap "tab.in_progress" Button
+    t =    71.83s     Wait for com.viddownly.ios to idle
+    t =    71.83s     Find the "tab.in_progress" Button
+    t =    71.90s     Check for interrupting elements affecting "tab.in_progress" Button
+    t =    71.96s     Synthesize event
+    t =    72.28s     Wait for com.viddownly.ios to idle
+    t =    72.29s Waiting 3.0s for "empty.howTo" Button to exist
+    t =    73.31s     Checking `Expect predicate `existsNoRetry == 1` for object "empty.howTo" Button`
+    t =    73.31s         Checking existence of `"empty.howTo" Button`
+    t =    74.15s Find the Target Application 'com.viddownly.ios'
+    t =    74.36s Added attachment named '07_in_progress'
+    t =    74.36s Tap "tab.video_player" Button
+    t =    74.36s     Wait for com.viddownly.ios to idle
+    t =    74.36s     Find the "tab.video_player" Button
+    t =    74.39s     Check for interrupting elements affecting "tab.video_player" Button
+    t =    74.41s     Synthesize event
+    t =    74.71s     Wait for com.viddownly.ios to idle
+    t =    74.72s Waiting 3.0s for "filter.All" Button to exist
+    t =    75.78s     Checking `Expect predicate `existsNoRetry == 1` for object "filter.All" Button`
+    t =    75.78s         Checking existence of `"filter.All" Button`
+    t =    76.61s Find the Target Application 'com.viddownly.ios'
+    t =    76.82s Added attachment named '08_player'
+    t =    76.82s Tap "tab.home" Button
+    t =    76.82s     Wait for com.viddownly.ios to idle
+    t =    76.82s     Find the "tab.home" Button
+    t =    76.86s     Check for interrupting elements affecting "tab.home" Button
+    t =    76.91s     Synthesize event
+    t =    77.22s     Wait for com.viddownly.ios to idle
+    t =    77.22s Waiting 3.0s for "home.settings" Button to exist
+    t =    78.27s     Checking `Expect predicate `existsNoRetry == 1` for object "home.settings" Button`
+    t =    78.27s         Checking existence of `"home.settings" Button`
+    t =    78.36s Tap "home.settings" Button
+    t =    78.36s     Wait for com.viddownly.ios to idle
+    t =    78.36s     Find the "home.settings" Button
+    t =    78.41s     Check for interrupting elements affecting "home.settings" Button
+    t =    78.46s     Synthesize event
+    t =    78.79s     Wait for com.viddownly.ios to idle
+    t =    79.43s Waiting 5.0s for "incognito_mode.toggle" Button to exist
+    t =    80.47s     Checking `Expect predicate `existsNoRetry == 1` for object "incognito_mode.toggle" Button`
+    t =    80.47s         Checking existence of `"incognito_mode.toggle" Button`
+    t =    81.61s Find the Target Application 'com.viddownly.ios'
+    t =    81.82s Added attachment named '09_settings'
+    t =    81.82s Waiting 3.0s for "back" Button to exist
+    t =    82.86s     Checking `Expect predicate `existsNoRetry == 1` for object "back" Button`
+    t =    82.86s         Checking existence of `"back" Button`
+    t =    83.33s Tap "back" Button
+    t =    83.33s     Wait for com.viddownly.ios to idle
+    t =    83.33s     Find the "back" Button
+    t =    83.37s     Check for interrupting elements affecting "back" Button
+    t =    83.42s     Synthesize event
+    t =    83.75s     Wait for com.viddownly.ios to idle
+    t =    84.07s Waiting 3.0s for "website.facebook" Button to exist
+    t =    85.12s     Checking `Expect predicate `existsNoRetry == 1` for object "website.facebook" Button`
+    t =    85.13s         Checking existence of `"website.facebook" Button`
+    t =    85.19s Tap "website.facebook" Button
+    t =    85.19s     Wait for com.viddownly.ios to idle
+    t =    85.19s     Find the "website.facebook" Button
+    t =    85.25s     Check for interrupting elements affecting "website.facebook" Button
+    t =    85.32s     Synthesize event
+    t =    85.64s     Wait for com.viddownly.ios to idle
+    t =    86.17s Waiting 5.0s for "platform.generateTags" Button to exist
+    t =    87.21s     Checking `Expect predicate `existsNoRetry == 1` for object "platform.generateTags" Button`
+    t =    87.21s         Checking existence of `"platform.generateTags" Button`
+    t =    89.29s Find the Target Application 'com.viddownly.ios'
+    t =    89.62s Added attachment named '10_platform_facebook'
+    t =    89.63s Tap "platform.generateTags" Button
+    t =    89.63s     Wait for com.viddownly.ios to idle
+    t =    89.64s     Find the "platform.generateTags" Button
+    t =    89.72s     Check for interrupting elements affecting "platform.generateTags" Button
+    t =    89.77s     Synthesize event
+    t =    90.11s     Wait for com.viddownly.ios to idle
+    t =    90.17s Waiting 5.0s for "generate.button" Button to exist
+    t =    91.24s     Checking `Expect predicate `existsNoRetry == 1` for object "generate.button" Button`
+    t =    91.24s         Checking existence of `"generate.button" Button`
+    t =    92.35s Find the Target Application 'com.viddownly.ios'
+    t =    92.64s Added attachment named '11_generate_tags'
+    t =    92.64s Tap "generate.caption" TextView
+    t =    92.64s     Wait for com.viddownly.ios to idle
+    t =    92.65s     Find the "generate.caption" TextView
+    t =    92.72s     Check for interrupting elements affecting "generate.caption" TextView
+    t =    92.76s     Synthesize event
+    t =    93.07s     Wait for com.viddownly.ios to idle
+    t =    96.49s Type 'Had a Great Journey' into "generate.caption" TextView
+    t =    96.49s     Wait for com.viddownly.ios to idle
+    t =    97.45s     Find the "generate.caption" TextView
+    t =    98.26s     Check for interrupting elements affecting "generate.caption" TextView
+    t =   105.15s     Synthesize event
+    t =   105.73s     Wait for com.viddownly.ios to idle
+    t =   105.73s Tap "What is your Facebook caption about?" StaticText
+    t =   105.73s     Wait for com.viddownly.ios to idle
+    t =   105.75s     Find the "What is your Facebook caption about?" StaticText
+    t =   106.45s     Check for interrupting elements affecting "What is your Facebook caption about?" StaticText
+    t =   106.72s     Synthesize event
+    t =   107.32s     Wait for com.viddownly.ios to idle
+    t =   107.99s Tap "generate.button" Button
+    t =   108.00s     Wait for com.viddownly.ios to idle
+    t =   108.00s     Find the "generate.button" Button
+    t =   108.37s     Check for interrupting elements affecting "generate.button" Button
+    t =   108.44s     Synthesize event
+    t =   108.76s     Wait for com.viddownly.ios to idle
+    t =   108.77s Waiting 6.0s for "generate.regenerate" Button to exist
+    t =   109.81s     Checking `Expect predicate `existsNoRetry == 1` for object "generate.regenerate" Button`
+    t =   109.81s         Checking existence of `"generate.regenerate" Button`
+    t =   109.85s         Capturing element debug description
+    t =   110.79s     Checking `Expect predicate `existsNoRetry == 1` for object "generate.regenerate" Button`
+    t =   110.79s         Checking existence of `"generate.regenerate" Button`
+    t =   111.87s Find the Target Application 'com.viddownly.ios'
+    t =   112.08s Added attachment named '12_generate_tags_result'
+    t =   112.09s Tear Down
+Test Case '-[VidDownlyUITests.DesignMatchTests testEnglishScreensAgainstFigma]' passed (112.925 seconds).
+Test Suite 'DesignMatchTests' passed at 2026-11-28 19:46:44.303.
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.925 (112.927) seconds
+Test Suite 'VidDownlyUITests.xctest' passed at 2026-11-28 19:46:44.303.
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.925 (112.928) seconds
+Test Suite 'Selected tests' passed at 2026-11-28 19:46:44.304.
+	 Executed 1 test, with 0 failures (0 unexpected) in 112.925 (112.929) seconds
+2026-11-28 19:47:36.919 xcodebuild[3520:17392] [MT] IDETestOperationsObserverDebug: 228.934 elapsed -- Testing started completed.
+2026-11-28 19:47:36.919 xcodebuild[3520:17392] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-28 19:47:36.919 xcodebuild[3520:17392] [MT] IDETestOperationsObserverDebug: 228.934 sec, +228.934 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/IOS-VidDownly/IOS-VidDownly/build/Results.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

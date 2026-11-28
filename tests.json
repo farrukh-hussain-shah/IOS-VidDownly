@@ -1,0 +1,59 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "C7E47F48-6A76-4B9F-AC71-6B8190967A94",
+      "deviceName" : "iPhone 17 Pro Max",
+      "modelName" : "iPhone 17 Pro Max",
+      "osBuildNumber" : "23F77",
+      "osVersion" : "26.5",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "children" : [
+                    {
+                      "name" : "Invalid frame dimension (negative or non-finite).",
+                      "nodeType" : "Runtime Warning"
+                    }
+                  ],
+                  "duration" : "1m 52s",
+                  "durationInSeconds" : 112.92457604408264,
+                  "name" : "testEnglishScreensAgainstFigma()",
+                  "nodeIdentifier" : "DesignMatchTests/testEnglishScreensAgainstFigma()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/VidDownly/VidDownlyUITests/DesignMatchTests/testEnglishScreensAgainstFigma",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "DesignMatchTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/VidDownly/VidDownlyUITests/DesignMatchTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "VidDownlyUITests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/VidDownly/VidDownlyUITests",
+          "nodeType" : "UI test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "VidDownly",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

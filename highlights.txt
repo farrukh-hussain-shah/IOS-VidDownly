@@ -1,0 +1,2 @@
+Test Case '-[VidDownlyUITests.DesignMatchTests testEnglishScreensAgainstFigma]' passed (112.925 seconds).
+** TEST SUCCEEDED **
