@@ -22,6 +22,9 @@ struct GenerateView: View {
                     Text("caption_question".localized(model.platform.title))
                         .font(AppFont.outfit(.medium, 12))
                         .foregroundColor(AppColors.textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                        .onTapGesture { isCaptionFocused = false }
                         .padding(.top, 22.scaled)
                     content
                         .padding(.top, 10.scaled)
@@ -32,6 +35,12 @@ struct GenerateView: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .animation(.easeInOut(duration: 0.25), value: model.state)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("done".localized) { isCaptionFocused = false }
+            }
+        }
         .screen()
     }
 

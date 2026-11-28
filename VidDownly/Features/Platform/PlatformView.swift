@@ -12,13 +12,12 @@ struct PlatformView: View {
         VStack(spacing: 0) {
             TopBar(title: platform.title, trailingIcon: platform.icon, showsDivider: false) { dismiss() }
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 17.scaled) {
+                VStack(alignment: .leading, spacing: 16.scaled) {
                     browseButton
-                        .padding(.top, 9.scaled)
+                        .padding(.top, 8.scaled)
                     linkBox
                     generateRow
                     HowToHeader()
-                        .padding(.top, 1.scaled)
                     HowToCarousel(images: platform.howToImages)
                 }
                 .padding(.horizontal, 16.scaled)
