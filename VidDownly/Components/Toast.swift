@@ -11,7 +11,7 @@ final class ToastCenter: ObservableObject {
         message = text
         let work = DispatchWorkItem { [weak self] in self?.message = nil }
         hideWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: work)
     }
 }
 

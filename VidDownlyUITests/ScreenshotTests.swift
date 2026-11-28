@@ -142,14 +142,14 @@ final class ScreenshotTests: XCTestCase {
 
         let field = app.textFields["platform.linkField"]
         field.tap()
-        field.typeText("https://example.com/video/1")
+        field.typeText("https://example.com/video/1\n")
         download.tap()
-        XCTAssertTrue(app.staticTexts["toast"].waitForExistence(timeout: 2))
+        XCTAssertTrue(app.staticTexts["toast"].waitForExistence(timeout: 3))
         snap("pf_03_invalid_link_toast")
 
         field.tap()
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 40))
-        field.typeText("https://www.facebook.com/watch?v=12345")
+        field.typeText("https://www.facebook.com/watch?v=12345\n")
         download.tap()
         XCTAssertTrue(app.descendants(matching: .any)["loadingDialog"].waitForExistence(timeout: 2))
         snap("pf_04_fetching_video")
