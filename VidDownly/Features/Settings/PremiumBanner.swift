@@ -11,9 +11,13 @@ struct PremiumBanner: View {
                 Text("remove_ads".localized)
                     .font(AppFont.urbanist(.semiBold, 18))
                     .foregroundColor(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Text("enjoy_premium_features".localized)
                     .font(AppFont.urbanist(.medium, 10))
                     .foregroundColor(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             Spacer(minLength: 4.scaled)
             Text("upgrade_now".localized)

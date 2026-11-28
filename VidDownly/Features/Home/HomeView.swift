@@ -20,7 +20,7 @@ struct HomeView: View {
                     howToDownloadCard
                         .padding(.top, 13.scaled)
                 }
-                .padding(.bottom, 160.scaled)
+                .padding(.bottom, 24.scaled)
             }
         }
         .overlay(alignment: .bottom) { bottomOverlay }
@@ -159,10 +159,6 @@ struct HomeView: View {
             }
             .padding(.trailing, 16.scaled)
             .padding(.bottom, 138.scaled)
-        } else {
-            NativeAdCard()
-                .padding(.horizontal, 16.scaled)
-                .padding(.bottom, 16.scaled)
         }
     }
 }

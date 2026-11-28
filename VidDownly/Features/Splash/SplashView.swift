@@ -41,7 +41,7 @@ struct SplashView: View {
     }
 
     private var bottomArea: some View {
-        VStack(spacing: 10.scaled) {
+        VStack(spacing: 0) {
             ZStack {
                 if isLoaded {
                     PrimaryButton(title: "let_s_start".localized) {
@@ -58,11 +58,7 @@ struct SplashView: View {
             }
             .frame(height: 70.scaled)
             .padding(.horizontal, 16.scaled)
-
-            Text("this_action_may_contain_ad".localized)
-                .font(AppFont.urbanist(.regular, 11))
-                .foregroundColor(AppColors.textBody)
-                .padding(.bottom, 8.scaled)
+            .padding(.bottom, 16.scaled)
         }
     }
 }

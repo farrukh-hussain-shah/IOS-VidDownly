@@ -13,7 +13,6 @@ enum AppColors {
     static let flagBackground = Color(hex: 0xEEEEEE)
     static let toggleOff = Color(hex: 0x999999)
     static let tabBorder = Color(hex: 0xEB2F11, alpha: 0.06)
-    static let adBadge = Color(hex: 0xFFA800)
     static let upgradeText = Color(hex: 0x3C2015)
     static let floatingButton = Color(hex: 0x222222)
     static let toast = Color(hex: 0xEB6F4D, alpha: 0.85)

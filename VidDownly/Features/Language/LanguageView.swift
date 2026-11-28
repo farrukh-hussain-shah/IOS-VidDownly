@@ -29,11 +29,6 @@ struct LanguageView: View {
                 .padding(.top, 8.scaled)
             languageList
         }
-        .overlay(alignment: .bottom) {
-            NativeAdCard(actionOpacity: 0.65)
-                .padding(.horizontal, 16.scaled)
-                .padding(.bottom, -17.scaled)
-        }
         .screen()
     }
 
@@ -86,7 +81,7 @@ struct LanguageView: View {
             }
             .padding(.horizontal, 16.scaled)
             .padding(.top, 14.scaled)
-            .padding(.bottom, 150.scaled)
+            .padding(.bottom, 24.scaled)
         }
     }
 
