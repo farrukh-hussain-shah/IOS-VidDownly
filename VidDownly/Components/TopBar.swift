@@ -2,6 +2,8 @@ import SwiftUI
 
 struct TopBar: View {
     let title: String
+    var trailingIcon: String?
+    var showsDivider = true
     let onBack: () -> Void
 
     var body: some View {
@@ -11,12 +13,23 @@ struct TopBar: View {
                 Text(title)
                     .font(AppFont.urbanist(.medium, 16))
                     .foregroundColor(AppColors.textPrimary)
+                    .lineLimit(1)
                 Spacer(minLength: 0)
+                if let trailingIcon {
+                    Image(trailingIcon)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24.scaled, height: 24.scaled)
+                        .clipShape(RoundedRectangle(cornerRadius: 6.scaled, style: .continuous))
+                }
             }
             .padding(.leading, 20.scaled)
+            .padding(.trailing, 16.scaled)
             .frame(height: 37.scaled)
-            DividerLine()
-                .padding(.top, 4.scaled)
+            if showsDivider {
+                DividerLine()
+                    .padding(.top, 4.scaled)
+            }
         }
     }
 }

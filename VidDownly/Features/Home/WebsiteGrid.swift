@@ -14,7 +14,7 @@ struct WebsiteGrid: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHGrid(rows: rows, spacing: 34.scaled) {
                     ForEach(websites) { website in
-                        WebsiteItem(website: website)
+                        WebsiteButton(website: website)
                             .id(website.id)
                     }
                 }
@@ -27,7 +27,28 @@ struct WebsiteGrid: View {
             }
         }
         .frame(height: 157.scaled)
-        .accessibilityIdentifier("home.websites")
+    }
+}
+
+private struct WebsiteButton: View {
+    let website: Website
+
+    var body: some View {
+        Group {
+            if let platform = website.platform {
+                NavigationLink(value: MainDestination.platform(platform)) {
+                    WebsiteItem(website: website)
+                }
+            } else {
+                Button {
+                    ToastCenter.shared.show("coming_soon".localized)
+                } label: {
+                    WebsiteItem(website: website)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("website.\(website.id)")
     }
 }
 
@@ -47,5 +68,6 @@ private struct WebsiteItem: View {
                 .fixedSize()
         }
         .frame(width: 60.scaled, height: 71.scaled, alignment: .top)
+        .contentShape(Rectangle())
     }
 }

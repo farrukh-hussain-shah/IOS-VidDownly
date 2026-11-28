@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @State private var isOverlayActive = AppPrefs.isOverlayActive
     @State private var scrollWebsitesToEnd = false
+    @State private var isHowToPresented = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -25,6 +26,7 @@ struct HomeView: View {
         }
         .overlay(alignment: .bottom) { bottomOverlay }
         .onChange(of: isOverlayActive) { AppPrefs.isOverlayActive = $0 }
+        .sheet(isPresented: $isHowToPresented) { HowToDownloadSheet() }
     }
 
     private var header: some View {
@@ -130,6 +132,16 @@ struct HomeView: View {
     }
 
     private var howToDownloadCard: some View {
+        Button {
+            isHowToPresented = true
+        } label: {
+            howToDownloadLabel
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("home.howTo")
+    }
+
+    private var howToDownloadLabel: some View {
         HStack(spacing: 10.scaled) {
             Image("ic_question")
                 .resizable()
@@ -147,6 +159,7 @@ struct HomeView: View {
         .frame(height: 40.scaled)
         .background(AppColors.surface)
         .clipShape(RoundedRectangle(cornerRadius: 10.scaled, style: .continuous))
+        .contentShape(Rectangle())
         .padding(.horizontal, 16.scaled)
     }
 

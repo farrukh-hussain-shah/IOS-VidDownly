@@ -1,6 +1,11 @@
 # Vid Downly iOS
 
-SwiftUI port of the Vid Downly Android app. Prototype scope: Splash → Language → Onboarding → Home (bottom tabs) → Settings.
+SwiftUI port of the Vid Downly Android app. Prototype scope: Splash → Language → Onboarding → Home (bottom tabs) → Settings, plus one shared platform screen (Facebook, Instagram, LinkedIn, Threads...) with Browse, paste-link Download and Generate Tags / Posts.
+
+Current state:
+- The app is shown in English everywhere. The Language screen previews the tapped language instantly; the choice is saved for later.
+- Download and Generate use mock data (`Features/Generate/MockGenerator.swift`). The real API will be added with its key kept out of git.
+- No ads.
 
 ## Run locally
 
@@ -22,7 +27,7 @@ VidDownly/
     Localization/ AppLanguage + LocalizationManager (in-app language switch, always left-to-right)
   Theme/          AppColors, AppFont, Dimens (design is 375pt wide, every size uses .scaled)
   Components/     shared UI: PrimaryButton, AppToggle, RadioMark, TopBar, NativeAdCard, GIFImage, Toast...
-  Features/       one folder per screen: Splash, Language, Onboarding, Main, Home, Settings
+  Features/       one folder per screen: Splash, Language, Onboarding, Main, Home, Platform, Generate, Settings
   Resources/      Assets.xcassets, Fonts, Gifs, Localization (*.lproj)
 VidDownlyUITests/ flow tests that also capture screenshots
 ```

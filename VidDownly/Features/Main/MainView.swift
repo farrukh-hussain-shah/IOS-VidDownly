@@ -3,6 +3,9 @@ import SwiftUI
 enum MainDestination: Hashable {
     case settings
     case language
+    case platform(Platform)
+    case browser(Platform)
+    case generate(GenerateKind, Platform)
 }
 
 struct MainView: View {
@@ -32,6 +35,12 @@ struct MainView: View {
                     SettingsView()
                 case .language:
                     LanguageView(mode: .settings)
+                case .platform(let platform):
+                    PlatformView(platform: platform)
+                case .browser(let platform):
+                    BrowserView(platform: platform)
+                case .generate(let kind, let platform):
+                    GenerateView(kind: kind, platform: platform)
                 }
             }
         }

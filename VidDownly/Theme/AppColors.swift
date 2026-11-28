@@ -7,10 +7,10 @@ enum AppColors {
     static let textPrimary = Color(hex: 0x222222)
     static let textSecondary = Color(hex: 0x666666)
     static let textMuted = Color(hex: 0x999999)
-    static let textBody = Color(hex: 0x222222, alpha: 0.7)
     static let background = Color.white
     static let surface = Color(hex: 0xF5F5F5)
     static let flagBackground = Color(hex: 0xEEEEEE)
+    static let audioTint = Color(hex: 0xA856E0)
     static let toggleOff = Color(hex: 0x999999)
     static let tabBorder = Color(hex: 0xEB2F11, alpha: 0.06)
     static let upgradeText = Color(hex: 0x3C2015)

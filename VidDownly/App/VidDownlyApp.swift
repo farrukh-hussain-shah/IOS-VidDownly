@@ -12,7 +12,6 @@ struct VidDownlyApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .id(localization.language)
                 .environmentObject(router)
                 .environmentObject(localization)
                 .environment(\.locale, localization.locale)

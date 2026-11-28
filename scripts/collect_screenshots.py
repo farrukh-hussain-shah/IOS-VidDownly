@@ -20,6 +20,6 @@ for test in manifest:
         exported = attachment["exportedFileName"]
         readable = attachment.get("suggestedHumanReadableName", exported)
         base = re.sub(r"_\d+_[0-9A-F-]{36}", "", os.path.splitext(readable)[0])
-        name = base if base.startswith(("en_", "ar_", "ur_")) else f"{test_name}_{base}"
+        name = base if re.match(r"^(en|lang|pf|gen)_", base) else f"{test_name}_{base}"
         extension = os.path.splitext(exported)[1] or ".bin"
         shutil.copy(os.path.join(source, exported), os.path.join(target, re.sub(r"[^A-Za-z0-9_.-]+", "_", name) + extension))
