@@ -241,50 +241,56 @@ private struct ResultCard: View {
     let onRegenerate: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14.scaled) {
-            Text(content.intro)
-                .font(AppFont.outfit(.regular, 12))
-                .foregroundColor(AppColors.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 3.scaled) {
-                ForEach(content.items, id: \.self) { item in
-                    HStack(alignment: .firstTextBaseline, spacing: 8.scaled) {
-                        Text("·")
-                        Text(item)
-                    }
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 14.scaled) {
+                Text(content.intro)
                     .font(AppFont.outfit(.regular, 12))
-                    .foregroundColor(AppColors.primary)
-                }
-            }
-            HStack {
-                Spacer()
-                Button(action: onRegenerate) {
-                    HStack(spacing: 6.scaled) {
-                        Image("ic_generate_again")
-                            .resizable()
-                            .frame(width: 14.scaled, height: 14.scaled)
-                        Text("regenerate".localized)
-                            .font(AppFont.outfit(.regular, 12))
-                            .foregroundColor(AppColors.primary)
+                    .foregroundColor(AppColors.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 3.scaled) {
+                    ForEach(content.items, id: \.self) { item in
+                        HStack(alignment: .firstTextBaseline, spacing: 8.scaled) {
+                            Text("·")
+                            Text(item)
+                        }
+                        .font(AppFont.outfit(.regular, 12))
+                        .foregroundColor(AppColors.primary)
                     }
-                    .padding(.horizontal, 10.scaled)
-                    .frame(height: 26.scaled)
-                    .background(AppColors.primaryLight)
-                    .clipShape(RoundedRectangle(cornerRadius: 8.scaled, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 8.scaled, style: .continuous)
-                            .stroke(AppColors.primaryStroke, lineWidth: 1)
-                    )
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("generate.regenerate")
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(12.scaled)
+            .padding(.bottom, 30.scaled)
         }
-        .padding(12.scaled)
-        .frame(maxWidth: .infinity, minHeight: 206.scaled, alignment: .topLeading)
+        .frame(height: 206.scaled)
+        .overlay(alignment: .bottomTrailing) {
+            regenerateButton
+                .padding(12.scaled)
+        }
         .background(AppColors.surface)
         .clipShape(RoundedRectangle(cornerRadius: 16.scaled, style: .continuous))
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("generate.result")
+    }
+
+    private var regenerateButton: some View {
+        Button(action: onRegenerate) {
+            HStack(spacing: 6.scaled) {
+                Image("ic_generate_again")
+                    .resizable()
+                    .frame(width: 14.scaled, height: 14.scaled)
+                Text("regenerate".localized)
+                    .font(AppFont.outfit(.regular, 12))
+                    .foregroundColor(AppColors.primary)
+            }
+            .padding(.horizontal, 10.scaled)
+            .frame(height: 26.scaled)
+            .background(AppColors.primaryLight)
+            .clipShape(RoundedRectangle(cornerRadius: 8.scaled, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8.scaled, style: .continuous)
+                    .stroke(AppColors.primaryStroke, lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("generate.regenerate")
     }
 }
