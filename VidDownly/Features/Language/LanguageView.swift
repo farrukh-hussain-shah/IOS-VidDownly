@@ -100,11 +100,11 @@ struct LanguageView: View {
 
     private func confirm() {
         guard let selected else { return }
-        localization.apply(selected)
         if mode == .firstLaunch {
             router.finishLanguage()
-        } else {
-            dismiss()
+        }
+        withAnimation(.easeInOut(duration: 0.3)) {
+            localization.apply(selected)
         }
     }
 }

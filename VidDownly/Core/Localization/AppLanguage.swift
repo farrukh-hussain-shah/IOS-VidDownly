@@ -13,6 +13,10 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    var localeIdentifier: String {
+        self == .english ? "en_US" : rawValue
+    }
+
     var title: String {
         switch self {
         case .english: return "English"

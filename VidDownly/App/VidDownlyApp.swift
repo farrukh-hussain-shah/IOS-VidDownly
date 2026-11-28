@@ -11,12 +11,16 @@ struct VidDownlyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(router)
-                .environmentObject(localization)
-                .environment(\.locale, localization.locale)
-                .environment(\.layoutDirection, .leftToRight)
-                .preferredColorScheme(.light)
+            ZStack {
+                RootView()
+                    .id(localization.language)
+                    .transition(.opacity)
+            }
+            .environmentObject(router)
+            .environmentObject(localization)
+            .environment(\.locale, localization.locale)
+            .environment(\.layoutDirection, .leftToRight)
+            .preferredColorScheme(.light)
         }
     }
 }

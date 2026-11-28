@@ -12,7 +12,7 @@ struct GeneratedContent: Equatable {
 enum MockGenerator {
     static func generate(_ kind: GenerateKind, caption: String, tone: Tone) -> GeneratedContent {
         let topic = caption.trimmingCharacters(in: .whitespacesAndNewlines)
-        let mood = tone.id == "else" ? "creative" : tone.name.lowercased()
+        let mood = tone.id == "else" ? "creative".localized : tone.name.lowercased()
         switch kind {
         case .tags:
             return GeneratedContent(

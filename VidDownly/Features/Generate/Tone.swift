@@ -7,18 +7,21 @@ enum GenerateKind: Hashable {
 
 struct Tone: Identifiable, Hashable {
     let id: String
-    let name: String
     let icon: String
 
+    var name: String {
+        "tone_\(id)".localized
+    }
+
     static let all: [Tone] = [
-        Tone(id: "funny", name: "Funny", icon: "ic_funny"),
-        Tone(id: "humorous", name: "Humorous", icon: "ic_humorous"),
-        Tone(id: "series", name: "Series", icon: "ic_series"),
-        Tone(id: "friendly", name: "Friendly", icon: "ic_friendly"),
-        Tone(id: "motivational", name: "Motivational", icon: "ic_motivational"),
-        Tone(id: "enthusiastic", name: "Enthusiastic", icon: "ic_enthusiastic"),
-        Tone(id: "professional", name: "Professional", icon: "ic_professional"),
-        Tone(id: "gentle", name: "Gentle", icon: "ic_gentle"),
-        Tone(id: "else", name: "Else...", icon: "ic_else")
+        Tone(id: "funny", icon: "ic_funny"),
+        Tone(id: "humorous", icon: "ic_humorous"),
+        Tone(id: "series", icon: "ic_series"),
+        Tone(id: "friendly", icon: "ic_friendly"),
+        Tone(id: "motivational", icon: "ic_motivational"),
+        Tone(id: "enthusiastic", icon: "ic_enthusiastic"),
+        Tone(id: "professional", icon: "ic_professional"),
+        Tone(id: "gentle", icon: "ic_gentle"),
+        Tone(id: "else", icon: "ic_else")
     ]
 }

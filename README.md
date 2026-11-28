@@ -3,7 +3,7 @@
 SwiftUI port of the Vid Downly Android app. Prototype scope: Splash → Language → Onboarding → Home (bottom tabs) → Settings, plus one shared platform screen (Facebook, Instagram, LinkedIn, Threads...) with Browse, paste-link Download and Generate Tags / Posts.
 
 Current state:
-- The app is shown in English everywhere. The Language screen previews the tapped language instantly; the choice is saved for later.
+- The chosen language applies to the whole app (9 languages, always left-to-right). The Language screen previews the tapped language instantly; English uses the en_US locale.
 - Download and Generate use mock data (`Features/Generate/MockGenerator.swift`). The real API will be added with its key kept out of git.
 - No ads.
 

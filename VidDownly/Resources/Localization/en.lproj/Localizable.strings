@@ -77,3 +77,14 @@
 "player" = "Player";
 "device_videos" = "Device Videos";
 "device_audios" = "Device Audios";
+"tone_funny" = "Funny";
+"tone_humorous" = "Humorous";
+"tone_series" = "Series";
+"tone_friendly" = "Friendly";
+"tone_motivational" = "Motivational";
+"tone_enthusiastic" = "Enthusiastic";
+"tone_professional" = "Professional";
+"tone_gentle" = "Gentle";
+"tone_else" = "Else...";
+"creative" = "creative";
+"filter_all" = "All";

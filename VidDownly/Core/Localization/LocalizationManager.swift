@@ -4,7 +4,6 @@ final class LocalizationManager: ObservableObject {
     static let shared = LocalizationManager()
 
     @Published private(set) var language: AppLanguage = .english
-    private let displayLanguage: AppLanguage = .english
     private var bundles: [AppLanguage: Bundle] = [:]
 
     private init() {
@@ -12,7 +11,7 @@ final class LocalizationManager: ObservableObject {
     }
 
     var locale: Locale {
-        Locale(identifier: displayLanguage.rawValue)
+        Locale(identifier: language.localeIdentifier)
     }
 
     func reload() {
@@ -25,7 +24,7 @@ final class LocalizationManager: ObservableObject {
     }
 
     func text(_ key: String) -> String {
-        text(key, in: displayLanguage)
+        text(key, in: language)
     }
 
     func text(_ key: String, in language: AppLanguage) -> String {

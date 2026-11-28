@@ -161,7 +161,7 @@ private struct FilterChip: View {
 
     var body: some View {
         Button(action: action) {
-            Text(title)
+            Text(title == "All" ? "filter_all".localized : title)
                 .font(AppFont.outfit(.regular, 12))
                 .foregroundColor(isSelected ? .white : AppColors.textPrimary)
                 .padding(.horizontal, 20.scaled)

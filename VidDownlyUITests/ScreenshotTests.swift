@@ -118,8 +118,79 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["language.done"].tap()
         let next = app.buttons["onboarding.next.0"]
         XCTAssertTrue(next.waitForExistence(timeout: 5))
-        XCTAssertEqual(next.label, "Next")
-        snap("lang_after_done_app_stays_english")
+        XCTAssertEqual(next.label, "اگلا")
+        pause(0.8)
+        snap("lang_after_done_onboarding_ur")
+    }
+
+    func test04AppWideLanguages() {
+        launch(arguments: ["-resetState"])
+        passSplash(snapName: nil)
+        let english = app.buttons["language.en"]
+        XCTAssertTrue(english.waitForExistence(timeout: 5))
+        pause(0.8)
+        english.tap()
+        app.buttons["language.done"].tap()
+        walkOnboarding(snapPrefix: nil)
+
+        let expected: [(String, String)] = [
+            ("ar", "الرئيسية"),
+            ("es", "Inicio"),
+            ("hi", "होम"),
+            ("pt-PT", "Início"),
+            ("ru", "Главная"),
+            ("zh-Hans", "主页"),
+            ("de", "Startseite"),
+            ("ur", "ہوم"),
+            ("en", "Home")
+        ]
+
+        for (code, homeLabel) in expected {
+            switchLanguage(to: code)
+
+            let homeTab = app.buttons["tab.home"]
+            XCTAssertTrue(homeTab.waitForExistence(timeout: 5))
+            XCTAssertEqual(homeTab.label, homeLabel, "home tab for \(code)")
+            pause(0.8)
+            snap("app_\(code)_1_home")
+
+            app.buttons["home.settings"].tap()
+            XCTAssertTrue(app.buttons["incognito_mode.toggle"].waitForExistence(timeout: 5))
+            pause(0.8)
+            snap("app_\(code)_2_settings")
+            app.buttons["back"].tap()
+
+            app.buttons["website.facebook"].tap()
+            XCTAssertTrue(app.buttons["platform.generateTags"].waitForExistence(timeout: 5))
+            pause(0.8)
+            snap("app_\(code)_3_platform")
+            app.buttons["platform.generateTags"].tap()
+            XCTAssertTrue(app.buttons["generate.button"].waitForExistence(timeout: 5))
+            pause(0.8)
+            snap("app_\(code)_4_generate")
+            app.buttons["back"].tap()
+            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
+            app.buttons["back"].tap()
+            XCTAssertTrue(app.buttons["home.settings"].waitForExistence(timeout: 5))
+        }
+    }
+
+    private func switchLanguage(to code: String) {
+        let settings = app.buttons["home.settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        let languageRow = app.buttons["settings.language"]
+        XCTAssertTrue(languageRow.waitForExistence(timeout: 5))
+        languageRow.tap()
+        let row = app.buttons["language.\(code)"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        pause(0.5)
+        if !row.isHittable {
+            app.scrollViews.firstMatch.swipeUp()
+            pause(0.5)
+        }
+        row.tap()
+        app.buttons["language.done"].tap()
     }
 
     func test03PlatformFlow() {
