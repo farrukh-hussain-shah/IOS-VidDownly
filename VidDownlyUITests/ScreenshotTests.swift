@@ -158,7 +158,7 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["incognito_mode.toggle"].waitForExistence(timeout: 5))
             pause(0.8)
             snap("app_\(code)_2_settings")
-            app.buttons["back"].tap()
+            goBack(to: "website.facebook")
 
             app.buttons["website.facebook"].tap()
             XCTAssertTrue(app.buttons["platform.generateTags"].waitForExistence(timeout: 5))
@@ -168,10 +168,8 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["generate.button"].waitForExistence(timeout: 5))
             pause(0.8)
             snap("app_\(code)_4_generate")
-            app.buttons["back"].tap()
-            XCTAssertTrue(app.buttons["back"].waitForExistence(timeout: 5))
-            app.buttons["back"].tap()
-            XCTAssertTrue(app.buttons["home.settings"].waitForExistence(timeout: 5))
+            goBack(to: "platform.generateTags")
+            goBack(to: "home.settings")
         }
     }
 
@@ -257,7 +255,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["toast"].waitForExistence(timeout: 2))
         app.buttons["generate.regenerate"].tap()
         XCTAssertTrue(app.buttons["generate.regenerate"].waitForExistence(timeout: 5))
-        app.buttons["back"].tap()
+        goBack(to: "platform.generatePosts")
 
         app.buttons["platform.generatePosts"].tap()
         XCTAssertTrue(app.buttons["generate.button"].waitForExistence(timeout: 5))
@@ -272,21 +270,20 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["generate.regenerate"].waitForExistence(timeout: 5))
         pause(0.5)
         snap("gen_06_posts_result")
-        app.buttons["back"].tap()
+        goBack(to: "platform.browse")
 
         app.buttons["platform.browse"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["browser.address"].waitForExistence(timeout: 5))
         pause(5)
         snap("pf_05_browse_facebook")
-        app.buttons["back"].tap()
-        app.buttons["back"].tap()
+        goBack(to: "platform.generateTags")
+        goBack(to: "website.instagram")
 
-        XCTAssertTrue(app.buttons["website.instagram"].waitForExistence(timeout: 5))
         app.buttons["website.instagram"].tap()
         XCTAssertTrue(app.buttons["platform.download"].waitForExistence(timeout: 5))
         pause(1)
         snap("pf_06_instagram")
-        app.buttons["back"].tap()
+        goBack(to: "website.saver")
 
         app.buttons["website.saver"].tap()
         XCTAssertTrue(app.staticTexts["toast"].waitForExistence(timeout: 2))
@@ -315,6 +312,19 @@ final class ScreenshotTests: XCTestCase {
             }
             next.tap()
         }
+    }
+
+    private func goBack(to identifier: String) {
+        let target = app.buttons[identifier]
+        for _ in 0..<2 {
+            let back = app.buttons["back"]
+            if back.waitForExistence(timeout: 3) {
+                pause(0.4)
+                back.tap()
+            }
+            if target.waitForExistence(timeout: 3) { return }
+        }
+        XCTFail("Could not go back to \(identifier)")
     }
 
     private func pause(_ seconds: TimeInterval) {
