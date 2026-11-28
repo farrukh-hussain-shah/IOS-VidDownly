@@ -10,12 +10,14 @@ Current state:
 ## Run locally
 
 ```bash
-brew install xcodegen
-xcodegen generate
+git clone https://github.com/farrukh-hussain-shah/IOS-VidDownly.git
+cd IOS-VidDownly
 open VidDownly.xcodeproj
 ```
 
-The `.xcodeproj` is generated from `project.yml` and is not committed.
+Pick the `VidDownly` scheme and an iPhone simulator, then Run (⌘R). Xcode 16 or newer, iOS 16+ target. The simulator needs no signing; for a real iPhone, choose your team under Signing & Capabilities.
+
+`VidDownly.xcodeproj` is committed, but `project.yml` is the source of truth: CI runs XcodeGen on every push to `main` and commits the regenerated project. New Swift files dropped into the existing folders are picked up automatically. Put build settings (bundle id, team, deployment target) in `project.yml`, not only in Xcode, or the next regeneration will replace them. To regenerate yourself: `brew install xcodegen && xcodegen generate`.
 
 ## Structure
 
