@@ -44,6 +44,6 @@ VidDownlyUITests/ flow tests that also capture screenshots
 
 ## CI
 
-`.github/workflows/ios.yml` builds the app, boots an iPhone 17 Pro Max simulator (status bar fixed at 10:45), runs the UI tests and publishes the screenshots and a test summary to the `ci-report` branch and as a workflow artifact.
+`.github/workflows/ios.yml` builds the app, boots an iPhone 17 Pro Max simulator (status bar fixed at 10:45) and runs `DesignMatchTests` in English. It captures 12 screens (Language, Onboarding 1-3, Home, In Progress, Player, Settings, Facebook screen, Generate Tags, Generate result). `scripts/compare_designs.py` then builds one image per screen with the Figma frame from `Design/figma`, the app screenshot and a difference view, plus a match % table (shown in the workflow summary). Everything is published to the `ci-report` branch (`comparisons/`) and as the `ui-test-report` artifact.
 
 Launch arguments used by tests: `-resetState` clears saved preferences, `-language <code>` forces a language.

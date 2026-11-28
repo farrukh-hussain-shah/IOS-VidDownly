@@ -1,4 +1,4 @@
-name: iOS Build & UI Tests
+name: iOS Design Match (English)
 
 on:
   push:
@@ -71,6 +71,7 @@ jobs:
             -scheme VidDownly \
             -destination "id=$UDID" \
             -resultBundlePath build/Results.xcresult \
+            -only-testing:VidDownlyUITests/DesignMatchTests \
             2>&1 | tee build/xcodebuild.log | { if command -v xcbeautify >/dev/null; then xcbeautify --renderer github-actions; else cat; fi; }
 
       - name: Collect screenshots and report
@@ -83,6 +84,10 @@ jobs:
             xcrun xcresulttool get test-results summary --path build/Results.xcresult > report/summary.json || true
             xcrun xcresulttool get test-results tests --path build/Results.xcresult > report/tests.json || true
           fi
+          python3 -m venv build/venv
+          build/venv/bin/pip install --quiet pillow
+          build/venv/bin/python scripts/compare_designs.py report/screenshots Design/figma report/comparisons || true
+          if [ -f report/comparisons/summary.md ]; then cat report/comparisons/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
           grep -E "error:|warning: .*\.swift|Test Case .* (failed|passed)|XCTAssert|\*\* (BUILD|TEST)" build/xcodebuild.log | head -300 > report/highlights.txt || true
           tail -n 200 build/xcodebuild.log > report/log_tail.txt || true
           echo "${GITHUB_SHA}" > report/commit.txt
