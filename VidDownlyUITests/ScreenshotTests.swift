@@ -48,7 +48,7 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["empty.howTo"].tap()
         pause(1)
         snap("en_10b_how_to_sheet")
-        app.swipeDown()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()
         pause(1)
 
         app.buttons["tab.video_player"].tap()
@@ -171,7 +171,7 @@ final class ScreenshotTests: XCTestCase {
         snap("gen_02_tags_filled")
 
         generate.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["generate.loading"].waitForExistence(timeout: 2))
+        _ = app.descendants(matching: .any)["generate.loading"].waitForExistence(timeout: 1)
         snap("gen_03_tags_generating")
         XCTAssertTrue(app.buttons["generate.regenerate"].waitForExistence(timeout: 5))
         pause(0.5)

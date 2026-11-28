@@ -32,7 +32,7 @@ final class GenerateViewModel: ObservableObject {
         guard canGenerate, let tone else { return }
         state = .generating
         let snapshot = caption
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
             guard let self else { return }
             self.state = .result(MockGenerator.generate(self.kind, caption: snapshot, tone: tone))
         }

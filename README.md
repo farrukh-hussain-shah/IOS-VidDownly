@@ -26,7 +26,7 @@ VidDownly/
     Storage/      Pref property wrapper + AppPrefs (same role as Android AppPrefs)
     Localization/ AppLanguage + LocalizationManager (in-app language switch, always left-to-right)
   Theme/          AppColors, AppFont, Dimens (design is 375pt wide, every size uses .scaled)
-  Components/     shared UI: PrimaryButton, AppToggle, RadioMark, TopBar, NativeAdCard, GIFImage, Toast...
+  Components/     shared UI: PrimaryButton, AppToggle, RadioMark, TopBar, HowToCarousel, LoadingDialog, GIFImage, Toast...
   Features/       one folder per screen: Splash, Language, Onboarding, Main, Home, Platform, Generate, Settings
   Resources/      Assets.xcassets, Fonts, Gifs, Localization (*.lproj)
 VidDownlyUITests/ flow tests that also capture screenshots
