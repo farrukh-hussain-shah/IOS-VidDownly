@@ -41,6 +41,7 @@ struct SettingsRow: View {
                         .font(AppFont.urbanist(.medium, 10))
                         .foregroundColor(AppColors.textSecondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                 }
             }
             Spacer(minLength: 8.scaled)

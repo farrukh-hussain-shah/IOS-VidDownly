@@ -114,7 +114,7 @@ struct HomeView: View {
                     .font(AppFont.urbanist(.semiBold, 12))
                     .foregroundColor(AppColors.textPrimary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.65)
                 Text("fast_background_downloading".localized)
                     .font(AppFont.urbanist(.medium, 10))
                     .foregroundColor(AppColors.textSecondary)

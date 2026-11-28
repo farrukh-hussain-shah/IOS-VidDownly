@@ -203,7 +203,7 @@ private struct ToneChip: View {
             Text(tone.name)
                 .font(AppFont.outfit(.regular, 12))
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(0.6)
         }
         .foregroundColor(color)
         .frame(maxWidth: .infinity)
