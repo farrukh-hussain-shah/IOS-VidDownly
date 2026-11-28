@@ -12,7 +12,7 @@ struct LanguageRow: View {
                 .background(isSelected ? AppColors.primaryLight : AppColors.flagBackground)
                 .clipShape(RoundedRectangle(cornerRadius: 13.scaled, style: .continuous))
 
-            VStack(alignment: .leading, spacing: 9.scaled) {
+            VStack(alignment: .leading, spacing: 5.scaled) {
                 Text(language.title)
                     .font(AppFont.outfit(.semiBold, 14))
                     .foregroundColor(AppColors.textPrimary)

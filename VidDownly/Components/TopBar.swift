@@ -14,8 +14,9 @@ struct TopBar: View {
                 Spacer(minLength: 0)
             }
             .padding(.leading, 20.scaled)
-            .frame(height: 41.scaled)
+            .frame(height: 37.scaled)
             DividerLine()
+                .padding(.top, 4.scaled)
         }
     }
 }

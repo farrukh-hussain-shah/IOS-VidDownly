@@ -34,9 +34,9 @@ struct HomeView: View {
                 .foregroundColor(AppColors.textPrimary)
             Spacer(minLength: 0)
             GIFImage(name: "ic_premium_gif")
-                .frame(width: 37.scaled, height: 37.scaled)
+                .frame(width: 30.scaled, height: 30.scaled)
             TabCountBadge(count: 1)
-                .padding(.leading, 15.5.scaled)
+                .padding(.leading, 19.scaled)
             NavigationLink(value: MainDestination.settings) {
                 Image("ic_setting")
                     .resizable()

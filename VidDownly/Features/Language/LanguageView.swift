@@ -47,6 +47,7 @@ struct LanguageView: View {
                 .foregroundColor(AppColors.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                .offset(y: -2.scaled)
             Spacer(minLength: 8.scaled)
             doneButton
         }
@@ -84,7 +85,7 @@ struct LanguageView: View {
                 }
             }
             .padding(.horizontal, 16.scaled)
-            .padding(.top, 17.scaled)
+            .padding(.top, 14.scaled)
             .padding(.bottom, 150.scaled)
         }
     }

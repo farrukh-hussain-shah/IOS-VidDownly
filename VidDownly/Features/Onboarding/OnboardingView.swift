@@ -62,7 +62,7 @@ private struct OnboardingPageView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 375.scaled, height: 470.scaled)
-                .padding(.top, -6.scaled)
+                .padding(.top, -18.scaled)
 
             Spacer(minLength: 0)
 
@@ -79,8 +79,8 @@ private struct OnboardingPageView: View {
                 .foregroundColor(AppColors.textSecondary)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
-                .padding(.horizontal, 30.scaled)
-                .padding(.top, 13.scaled)
+                .padding(.horizontal, 16.scaled)
+                .padding(.top, 17.scaled)
 
             PageIndicator(count: pageCount, index: page.id)
                 .padding(.top, 38.scaled)

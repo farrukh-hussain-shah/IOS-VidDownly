@@ -59,8 +59,10 @@ struct SettingsRow: View {
         switch accessory {
         case .chevron:
             Image("arrow_right")
+                .renderingMode(.template)
                 .resizable()
                 .frame(width: 5.scaled, height: 7.37.scaled)
+                .foregroundColor(AppColors.textPrimary)
         case .toggle(let isOn):
             AppToggle(isOn: isOn)
                 .accessibilityIdentifier("\(titleKey).toggle")
